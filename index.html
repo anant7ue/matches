@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details app</title>
+<meta name="description" content="Save and review personal details in one small app. Open in the app or get it on your phone.">
+
+<!-- Open Graph: used by WhatsApp, Facebook, Telegram, LinkedIn previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Details">
+<meta property="og:title" content="Details app">
+<meta property="og:description" content="Save and review personal details in one small app. Tap to open or install.">
+<meta property="og:url" content="https://USERNAME.github.io/details-app/">
+<meta property="og:image" content="https://USERNAME.github.io/details-app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Details app icon">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Details app">
+<meta name="twitter:description" content="Save and review personal details in one small app.">
+<meta name="twitter:image" content="https://USERNAME.github.io/details-app/og-image.png">
+
+<!-- App recognition -->
+<meta property="al:android:package" content="com.yourname.detailsapp">
+<meta property="al:android:app_name" content="Details">
+<meta property="al:android:url" content="detailsapp://open">
+<meta property="al:ios:app_store_id" content="APPSTORE_ID">
+<meta property="al:ios:app_name" content="Details">
+<meta property="al:ios:url" content="detailsapp://open">
+<meta name="apple-itunes-app" content="app-id=APPSTORE_ID, app-argument=https://USERNAME.github.io/details-app/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<style>
+  :root{--bg:#f7f4ec;--ink:#17332c;--accent:#1f6f5c;--muted:#5d6f69}
+  @media (prefers-color-scheme:dark){:root{--bg:#10201c;--ink:#eef3ee;--accent:#4fb89c;--muted:#9db3ab}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:24px}
+  main{max-width:420px;width:100%;text-align:center}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:2rem;margin:20px 0 8px}
+  p{color:var(--muted);line-height:1.5;margin:0 0 28px}
+  a.btn{display:block;padding:14px 18px;border-radius:12px;text-decoration:none;font-weight:600;margin-bottom:12px}
+  .primary{background:var(--accent);color:#fff}
+  .secondary{border:2px solid var(--accent);color:var(--accent)}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Details app icon">
+  <h1>Details</h1>
+  <p id="msg">Save and review personal details in one small app.</p>
+  <a class="btn primary" id="open" href="detailsapp://open">Open in app</a>
+  <a class="btn secondary" id="store" href="#">Get the app</a>
+  <small id="hint"></small>
+</main>
+
+<script>
+  // ---- EDIT THESE ----
+  var PLAY_URL  = "https://play.google.com/store/apps/details?id=com.yourname.detailsapp";
+  var APPLE_URL = "https://apps.apple.com/app/idAPPSTORE_ID";
+  var SCHEME    = "detailsapp://open";
+  // --------------------
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var storeUrl = isIOS ? APPLE_URL : PLAY_URL;
+  document.getElementById("store").href = storeUrl;
+
+  if (isAndroid || isIOS) {
+    // Try the app first; if the page stays visible, the app isn't installed -> go to store.
+    var left = false;
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) left = true; });
+    window.addEventListener("pagehide", function(){ left = true; });
+    document.getElementById("msg").textContent = "Opening the app…";
+    window.location.href = SCHEME;
+    setTimeout(function(){
+      if (!left && !document.hidden) {
+        document.getElementById("msg").textContent = "App not installed yet. Taking you to the store…";
+        window.location.href = storeUrl;
+      }
+    }, 1800);
+  } else {
+    document.getElementById("open").style.display = "none";
+    document.getElementById("hint").textContent = "Open this link on your phone to use the app.";
+  }
+</script>
+</body>
+</html>
